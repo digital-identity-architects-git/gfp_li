@@ -1,0 +1,17 @@
+{
+  "name": "storm-opportunity-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Territory-licensed hail and wind swath intelligence on Cloudflare Workers + D1, fed by Vaisala Xweather.",
+  "scripts": {
+    "test": "node test/logic.test.mjs && node test/e2e.test.mjs",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "db:init": "wrangler d1 execute storm-radar --remote --file=./schema.sql",
+    "db:seed": "wrangler d1 execute storm-radar --remote --file=./seed-territories.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

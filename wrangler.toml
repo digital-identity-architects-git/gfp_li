@@ -1,0 +1,33 @@
+name = "storm-radar"
+main = "src/worker.js"
+compatibility_date = "2026-07-01"
+
+# Ingest runs every 30 minutes. NWS storm reports update about every 15,
+# so this stays current without burning API calls.
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "storm-radar"
+
+# ============================================================
+#  >>> PASTE HERE — ONE THING ONLY <<<
+#
+#  Step 3 of SETUP.md prints a long id that looks like:
+#      a1b2c3d4-5e6f-7890-abcd-ef1234567890
+#  Replace PASTE_YOUR_D1_DATABASE_ID_HERE below with it,
+#  keeping the quotation marks.
+# ============================================================
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[vars]
+# Cosmetic only — used in alert emails so clients can click back in.
+# After your first deploy, replace this with the URL Cloudflare gives you.
+PUBLIC_BASE_URL = "https://storm-radar.YOUR-SUBDOMAIN.workers.dev"
+ALERT_FROM = "radar@yourdomain.com"
+
+# --------------------------------------------------------------
+# NOTE: API keys and secrets do NOT go in this file. They are set
+# in the Cloudflare dashboard. See Step 5 of SETUP.md.
+# --------------------------------------------------------------

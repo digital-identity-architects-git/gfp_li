@@ -1,0 +1,42 @@
+<!-- ==========================================================
+     STORM DAMAGE CHECK — paste this into a WordPress
+     "Custom HTML" block.
+
+     >>> EDIT THE ONE LINE BELOW MARKED "CHANGE THIS" <<<
+     Replace:
+       storm-radar.YOUR-SUBDOMAIN.workers.dev
+         with the URL Cloudflare gave you at deploy
+       des-moines-metro
+         with the territory slug for this site
+         (see /admin/territories for the list)
+
+     Nothing else in this file needs to be touched.
+     ========================================================== -->
+
+<div style="max-width:660px;margin:0 auto">
+  <iframe
+    id="storm-radar-widget"
+
+    src="https://storm-radar.YOUR-SUBDOMAIN.workers.dev/embed/des-moines-metro"
+    <!-- ^^^ CHANGE THIS LINE ^^^ -->
+
+    title="Recent confirmed hail and wind damage in your area"
+    loading="lazy"
+    style="width:100%;height:760px;border:0;display:block"
+    scrolling="no">
+  </iframe>
+</div>
+
+<script>
+/* Auto-fits the frame height so there is never a scrollbar inside it.
+   Safe to leave exactly as-is. */
+(function () {
+  var f = document.getElementById("storm-radar-widget");
+  if (!f) return;
+  window.addEventListener("message", function (e) {
+    if (e && e.data && e.data.stormRadarHeight) {
+      f.style.height = (e.data.stormRadarHeight + 20) + "px";
+    }
+  });
+})();
+</script>
